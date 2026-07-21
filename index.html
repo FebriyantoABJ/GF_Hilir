@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Greenfield Consolidated Portfolio Dashboard" />
+  <title>Greenfield Consolidated Portfolio Dashboard</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div>
+        <h1>Greenfield Consolidated Portfolio Dashboard</h1>
+        <p>PT Air Bersih Jakarta — Strategic Capital Infrastructure Analytics</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <label class="control-group">
+        <span>📅 DATA STATUS DATE</span>
+        <select id="statusDate"></select>
+      </label>
+
+      <label class="control-group search-group">
+        <span>Search Portfolio Records</span>
+        <input id="searchInput" type="search" placeholder="Filter parameters..." />
+      </label>
+
+      <label class="control-group file-group">
+        <span>Manual Local Override (Optional)</span>
+        <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
+      </label>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="filter-panel panel">
+      <div class="filter-title">⌁ <strong>DATA SLICERS:</strong></div>
+      <select id="projectFilter"><option value="">-- Semua Proyek --</option></select>
+      <select id="categoryFilter"><option value="">-- Semua Kategori --</option></select>
+      <select id="tokFilter"><option value="">-- Semua Jadwal TOK --</option></select>
+      <label class="checkbox-wrap">
+        <input id="hideCancelled" type="checkbox" />
+        <span>Sembunyikan Proyek BATAL / CANCEL</span>
+      </label>
+      <div id="recordCount" class="record-count">Showing: 0 / 0 Records</div>
+    </section>
+
+    <section class="kpi-grid kpi-grid-main">
+      <article class="kpi-card">
+        <h3>VOLUME RENCANA (M)</h3>
+        <div class="kpi-value"><span id="plannedVolume">0</span><small> m</small></div>
+        <div class="kpi-footer"><span>Volume MC-0 (m):</span><strong id="mc0Volume">0 m</strong></div>
+      </article>
+
+      <article class="kpi-card">
+        <h3>VOLUME AKTUAL (M)</h3>
+        <div class="kpi-value positive"><span id="actualVolume">0</span><small> m</small></div>
+        <div class="kpi-footer"><span>Calculated Progress from MC-0:</span><strong id="progressFromMc0" class="pill positive-bg">0%</strong></div>
+      </article>
+
+      <article class="kpi-card">
+        <h3>TOTAL NILAI RAB JARINGAN</h3>
+        <div class="kpi-value amber"><span id="totalRab">Rp 0 Juta</span></div>
+        <div class="kpi-footer"><span>Nilai VOWD:</span><strong id="vowdValue" class="purple">Rp 0 Juta</strong></div>
+      </article>
+
+      <article class="kpi-card">
+        <h3>NILAI RNA</h3>
+        <div class="kpi-value cyan"><span id="rnaValue">Rp 0 Juta</span></div>
+        <div class="kpi-footer"><span>% progress to RAB:</span><strong id="rnaPercent" class="pill cyan-bg">0%</strong></div>
+      </article>
+    </section>
+
+    <section class="kpi-grid kpi-grid-status">
+      <article class="mini-card"><h4>TOTAL PROJECTS</h4><div id="totalProjects">0</div></article>
+      <article class="mini-card red-border"><h4>BATAL / CANCEL</h4><div id="cancelledProjects" class="red">0</div></article>
+      <article class="mini-card blue-border"><h4>PREPARATION</h4><div id="preparationProjects" class="blue">0</div></article>
+      <article class="mini-card violet-border"><h4>MC-0 STATUS</h4><div id="mc0Projects" class="violet">0</div></article>
+      <article class="mini-card amber-border"><h4>ONGOING CONST</h4><div id="ongoingProjects" class="amber">0</div></article>
+      <article class="mini-card green-border"><h4>FINISHED CONST</h4><div id="finishedProjects" class="green">0</div></article>
+      <article class="mini-card purple-border"><h4>MC-100 STATUS</h4><div id="mc100Projects" class="purple">0</div></article>
+      <article class="mini-card cyan-border dppp-card">
+        <h4>DPPP SUBMISSION</h4><div id="dpppProjects" class="cyan">0</div>
+        <div class="dppp-breakdown"><span id="dpppOnTime">0<small>≤TOK</small></span><span id="dppp90">0<small>≤90d</small></span><span id="dpppOver90">0<small>&gt;90d</small></span></div>
+      </article>
+    </section>
+
+    <section class="analytics-grid">
+      <article class="panel chart-card"><h3>Project Status Distribution</h3><canvas id="statusChart"></canvas></article>
+      <article class="panel chart-card"><h3>Nilai RAB per Kategori</h3><canvas id="categoryChart"></canvas></article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-heading"><h3>Portfolio Detail</h3><button id="resetBtn" type="button">Reset Filter</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project</th><th>Kategori</th><th>Status</th><th>Jadwal TOK</th><th>Volume Rencana</th><th>Volume Aktual</th><th>RAB (Juta)</th><th>RNA (Juta)</th><th>Tanggal Data</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
